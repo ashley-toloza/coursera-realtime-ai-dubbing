@@ -9,7 +9,7 @@ Sistema cliente-servidor de doblaje neuronal en español en tiempo real para cur
 * **Arranque instantáneo (~1.5 segundos):** Implementa *streaming* progresivo por bloques; el primer fragmento de audio se genera y reproduce de inmediato mientras el resto de la clase se procesa en paralelo en segundo plano.
 * **Sincronización exacta con el reproductor:** Se acopla directamente al reloj interno del elemento `<video>` de HTML5 (soporta Play, Pausa, adelanto/retroceso en la línea de tiempo y cambios de velocidad de reproducción).
 * **Ajuste dinámico de cadencia:** Analiza las marcas de tiempo del archivo `.vtt` original y calcula la velocidad óptima por oración para mantener un ritmo natural sin atropellar las frases.
-* **100% Gratuito e ilimitado:** Utiliza voces neuronales de alta calidad mediante `edge-tts` y ensamblaje binario en memoria (`BytesIO`) sin necesidad de APIs de pago ni archivos temporales en disco.
+* **Sin APIs de pago ni archivos temporales:** Utiliza voces neuronales de alta calidad mediante `edge-tts` y ensamblaje binario en memoria (`BytesIO`) sin necesidad de APIs de pago ni archivos temporales en disco.
 
 ---
 
