@@ -4,6 +4,17 @@ Sistema cliente-servidor de doblaje neuronal en español en tiempo real para cur
 
 ---
 
+## 💡 Problemática y Optimización Técnica
+
+Al estudiar cursos técnicos en inglés, la lectura constante de subtítulos ralentiza la asimilación de conceptos complejos y las soluciones de doblaje comercial tienen costos elevados o alta latencia.
+
+Durante el desarrollo se superaron tres cuellos de botella clave:
+1. **Generación síncrona inicial (~120s):** Procesar el archivo `.vtt` completo de forma secuencial bloqueaba el inicio de la reproducción.
+2. **Sobrecarga de procesos (`FFmpeg` / disco):** Decodificar y mezclar fragmentos de audio en disco penalizaba el rendimiento en cada oración.
+3. **Solución final (~1.5s de arranque):** Se implementó *streaming* progresivo por bloques en memoria (`io.BytesIO`) con descarga concurrente (`asyncio`), entregando el primer fragmento de audio de inmediato mientras el resto de la clase se procesa en paralelo en segundo plano.
+
+---
+
 ## 🚀 Características principales
 
 * **Arranque instantáneo (~1.5 segundos):** Implementa *streaming* progresivo por bloques; el primer fragmento de audio se genera y reproduce de inmediato mientras el resto de la clase se procesa en paralelo en segundo plano.
