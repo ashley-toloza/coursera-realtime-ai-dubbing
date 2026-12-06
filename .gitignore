@@ -1,0 +1,8 @@
+*.bat
+doblar_carpeta.py
+__pycache__/
+*.mp3
+*.mp4
+*.vtt
+.env
+venv/
