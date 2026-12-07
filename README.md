@@ -81,3 +81,7 @@ En el archivo `doblaje_google_coursera.py`, puedes modificar la variable `VOZ` p
 
 ---
 
+## 📄 Licencia y Derechos de Autor
+
+© 2026 Ashley Toloza. Todos los derechos reservados. Consulta el archivo [COPYRIGHT.md](./COPYRIGHT.md) para más detalles sobre los términos de uso y propiedad intelectual.
+
