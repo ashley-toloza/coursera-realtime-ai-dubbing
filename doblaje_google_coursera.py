@@ -10,7 +10,7 @@ import threading
 import uuid
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, expose_headers=["X-Inicio-Ms"])
 
 VOZ = "es-CL-LorenzoNeural"  # Puedes cambiar a "es-MX-JorgeNeural" o "es-MX-DaliaNeural"
 SESIONES = {}
