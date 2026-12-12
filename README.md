@@ -79,6 +79,12 @@ En el archivo `doblaje_google_coursera.py`, puedes modificar la variable `VOZ` p
 * `"es-MX-DaliaNeural"` (Mujer, México)
 * `"es-ES-AlvaroNeural"` (Hombre, España)
 
+## 🛠️ Solución de problemas
+
+* **El servidor arranca pero no genera audio o falla al doblar:** Esto suele ocurrir tras actualizaciones de Windows, Microsoft Edge o cambios en el servicio de voz de Microsoft. Actualiza `edge-tts` desde la terminal con:
+  ```bash
+  python -m pip install -U edge-tts
+
 ---
 
 ## 📄 Licencia y Derechos de Autor
