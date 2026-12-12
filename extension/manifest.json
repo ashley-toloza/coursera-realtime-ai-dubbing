@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Coursera Realtime AI Dubbing",
+  "version": "1.0.0",
+  "description": "Doblaje neuronal en español en tiempo real para clases en Coursera. © Ashley Toloza.",
+  "author": "Ashley Toloza",
+  "host_permissions": [
+    "https://*.coursera.org/*",
+    "http://127.0.0.1:5000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.coursera.org/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
