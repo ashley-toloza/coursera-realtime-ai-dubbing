@@ -27,14 +27,14 @@ Durante el desarrollo se superaron tres cuellos de botella clave:
 ## 🏗️ Arquitectura del sistema
 
 ```text
-[ Navegador Chrome + Tampermonkey ]
+[ Navegador Chrome / Edge (Extensión Manifest V3) ]
         │
         ├─ 1. Detecta la etiqueta <track> (.vtt en español) en el reproductor
-        ├─ 2. Envía la URL del .vtt vía HTTP POST ──► [ Servidor Local Python (Flask) ]
-        │                                                    │
-        │                                                    ├─ Parsea timestamps y agrupa oraciones
-        │                                                    ├─ Genera Bloque 0 (~1.5s) y lo retorna
-        │                                                    └─ Descarga bloques restantes en paralelo (asyncio)
+        ├─ 2. Envía la URL del .vtt vía HTTP POST (fetch) ──► [ Servidor Local Python (Flask) ]
+        │                                                            │
+        │                                                            ├─ Parsea timestamps y agrupa oraciones
+        │                                                            ├─ Genera Bloque 0 (~1.5s) y lo retorna
+        │                                                            └─ Descarga bloques restantes en paralelo (asyncio)
         │
         └─ 3. Sincroniza la pista doblada con <video> y baja el audio original al 8%
 ```
@@ -57,10 +57,20 @@ Inicia el servidor local:
 python doblaje_google_coursera.py
 ```
 
-### 2. Configurar la extensión en Chrome (Tampermonkey)
-1. Instala la extensión **Tampermonkey** en Google Chrome.
-2. Ve a `chrome://extensions/`, abre **Detalles** de Tampermonkey y activa la opción **Permitir scripts de usuario** (*Allow User Scripts*).
-3. Abre el panel de Tampermonkey, crea un nuevo script y pega el contenido de `coursera_dubber.user.js` (guarda con `Ctrl + S`).
+### 2. Configuración del Cliente en el Navegador
+
+El proyecto incluye una **extensión nativa para Chrome/Edge (Manifest V3)** (recomendada para mayor seguridad y cero dependencias externas), además de mantener compatibilidad con gestores de *userscripts*.
+
+#### Opción A: Extensión Nativa de Chrome / Edge (Recomendada)
+1. Abre tu navegador y dirígete a `chrome://extensions` (o `edge://extensions`).
+2. Activa el interruptor **Modo de desarrollador** en la esquina superior derecha.
+3. Haz clic en **Cargar descomprimida** (*Load unpacked*) y selecciona la carpeta `extension/` de este repositorio.
+4. *(Recomendado)* Desactiva la reproducción automática (*Autoplay*) en el reproductor de Coursera para asegurar la sincronización inicial del audio.
+
+#### Opción B: Tampermonkey / Violentmonkey (Alternativa para Firefox u otros navegadores)
+1. Instala la extensión **Tampermonkey** o **Violentmonkey**.
+2. Crea un nuevo script y pega el contenido del archivo `coursera_dubber.user.js`.
+3. Guarda con `Ctrl + S`.
 
 ---
 
