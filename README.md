@@ -78,7 +78,7 @@ El proyecto incluye una **extensión nativa para Chrome/Edge (Manifest V3)** (re
 
 1. Mantén corriendo `python doblaje_google_coursera.py` en tu terminal.
 2. Abre cualquier clase en video dentro de **Coursera** y asegúrate de tener seleccionados los subtítulos en **Español**.
-3. La primera vez que el script se conecte al servidor local, acepta el permiso de red de Tampermonkey hacia `127.0.0.1`.
+3. Si usas la **extensión nativa**, la conexión al servidor local es automática. Si usas Tampermonkey, acepta el permiso de red hacia `127.0.0.1`.
 4. En ~1.5 segundos comenzará el doblaje sincronizado automáticamente.
 
 ### Cambiar la voz o acento
